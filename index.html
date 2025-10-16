@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jirawala Axis Partner Portal</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/img/logo-placeholder.svg" alt="Jirawala Axis logo" class="brand__logo" />
+      <div>
+        <h1>Jirawala Axis Partner Portal</h1>
+        <p>Your axis to rewarding trade partnerships</p>
+      </div>
+    </div>
+    <nav class="primary-nav" aria-label="Primary">
+      <button data-target="about" class="nav-link is-active">About</button>
+      <button data-target="portfolio" class="nav-link">Portfolio</button>
+      <button data-target="leaderboard" class="nav-link">Leaderboard</button>
+      <button data-target="catalogues" class="nav-link">Catalogues</button>
+      <button data-target="podcasts" class="nav-link">Podcasts</button>
+      <button data-target="contact" class="nav-link">Contact</button>
+      <button data-target="admin" class="nav-link">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="page is-visible" aria-labelledby="about-title">
+      <div class="hero">
+        <div>
+          <h2 id="about-title">About Jirawala Axis</h2>
+          <p class="hero__tagline" data-bind="company.tagline">Premium hardware solutions for the trade community.</p>
+          <div class="hero__cta">
+            <a class="cta" data-action="call">Call Now</a>
+            <a class="cta" data-action="whatsapp">WhatsApp</a>
+            <a class="cta" data-action="quote">Get a Quote</a>
+            <a class="cta" data-action="maps">Visit Showroom</a>
+          </div>
+        </div>
+        <img src="assets/img/hero-placeholder.svg" alt="Showroom" class="hero__image" />
+      </div>
+      <div class="about-grid">
+        <article class="card">
+          <h3>Our Story</h3>
+          <p data-bind="company.about">We supply best-in-class fittings and surfaces sourced from trusted global brands.</p>
+        </article>
+        <article class="card highlight">
+          <h3>Mission</h3>
+          <p data-bind="company.mission">Empower partners with reliable stock, on-time delivery, and transparent rewards.</p>
+        </article>
+        <article class="card">
+          <h3>What We Supply</h3>
+          <ul class="checklist" data-list="company.supplies"></ul>
+        </article>
+        <article class="card">
+          <h3>Who We Serve</h3>
+          <div class="tag-list" data-list="company.segments"></div>
+        </article>
+        <article class="card">
+          <h3>Why Choose Us</h3>
+          <div class="stack" data-list="company.differentiators"></div>
+        </article>
+        <aside class="card contact">
+          <h3>Visit &amp; Contact</h3>
+          <ul>
+            <li><strong>Phone:</strong> <a data-bind="company.phone" data-action="call"></a></li>
+            <li><strong>WhatsApp:</strong> <a data-bind="company.whatsapp" data-action="whatsapp"></a></li>
+            <li><strong>Email:</strong> <a data-bind="company.email" data-action="email"></a></li>
+            <li><strong>Address:</strong> <a data-bind="company.address" data-action="maps"></a></li>
+          </ul>
+          <h4>Business Hours</h4>
+          <ul class="hours" data-list="company.hours"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="portfolio" class="page" aria-labelledby="portfolio-title">
+      <header class="page-header">
+        <div>
+          <h2 id="portfolio-title">Partner Portfolio</h2>
+          <p>Discover the architects, designers, and dealers partnering with Jirawala Axis.</p>
+        </div>
+        <div class="controls">
+          <div role="radiogroup" aria-label="Filter partners by type" class="segmented">
+            <button data-filter="ALL" class="segmented__item is-active">All</button>
+            <button data-filter="DESIGNER" class="segmented__item">Designers</button>
+            <button data-filter="CARPENTER" class="segmented__item">Carpenters</button>
+            <button data-filter="DEALER" class="segmented__item">Dealers</button>
+          </div>
+          <input type="search" id="partnerSearch" placeholder="Search by name, firm, or city" aria-label="Search partners" />
+          <label class="select">
+            <span>Sort by</span>
+            <select id="partnerSort" aria-label="Sort partners">
+              <option value="points">Points (High to Low)</option>
+              <option value="name">Name (A-Z)</option>
+              <option value="city">City (A-Z)</option>
+            </select>
+          </label>
+        </div>
+      </header>
+      <div class="cards" id="partnerCards"></div>
+      <p class="empty" data-empty="partner">No partners found matching your criteria.</p>
+    </section>
+
+    <section id="leaderboard" class="page" aria-labelledby="leaderboard-title">
+      <header class="page-header">
+        <div>
+          <h2 id="leaderboard-title">Quarterly Leaderboard</h2>
+          <p><span data-bind="leaderboard.quarter">2025 Q4</span> <span data-bind="leaderboard.lockStatus" class="pill"></span></p>
+        </div>
+        <div class="controls">
+          <div role="radiogroup" aria-label="Filter leaderboard" class="segmented">
+            <button data-filter="ALL" class="segmented__item is-active" data-scope="leaderboard">All</button>
+            <button data-filter="DESIGNER" class="segmented__item" data-scope="leaderboard">Designers</button>
+            <button data-filter="CARPENTER" class="segmented__item" data-scope="leaderboard">Carpenters</button>
+            <button data-filter="DEALER" class="segmented__item" data-scope="leaderboard">Dealers</button>
+          </div>
+        </div>
+      </header>
+      <div id="schemeBanner" class="scheme" role="status"></div>
+      <table class="table leaderboard-table">
+        <thead>
+          <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Partner</th>
+            <th scope="col">Type</th>
+            <th scope="col" class="align-right">Points</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+      <p class="empty" data-empty="leaderboard">Rankings will appear once partners earn points this quarter.</p>
+    </section>
+
+    <section id="catalogues" class="page" aria-labelledby="catalogues-title">
+      <header class="page-header">
+        <div>
+          <h2 id="catalogues-title">Product Catalogues</h2>
+          <p>Download the latest brochures, specification sheets, and inspiration guides.</p>
+        </div>
+        <div class="controls">
+          <input type="search" id="catalogueSearch" placeholder="Search catalogues" aria-label="Search catalogues" />
+          <div id="catalogueTags" class="tag-filter" role="group" aria-label="Filter by tag"></div>
+        </div>
+      </header>
+      <div class="cards" id="catalogueCards"></div>
+      <p class="empty" data-empty="catalogues">No catalogues found. Check back soon!</p>
+    </section>
+
+    <section id="podcasts" class="page" aria-labelledby="podcasts-title">
+      <header class="page-header">
+        <div>
+          <h2 id="podcasts-title">Partner Playbook Videos</h2>
+          <p>Insights, walkthroughs, and case studies from the Jirawala Axis team.</p>
+        </div>
+        <label class="select">
+          <span>Sort by</span>
+          <select id="podcastSort" aria-label="Sort videos">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </label>
+      </header>
+      <div class="video-grid" id="podcastGrid"></div>
+      <p class="empty" data-empty="podcasts">No videos yet. Check back for industry insights and tutorials!</p>
+    </section>
+
+    <section id="contact" class="page" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <aside class="card contact-large">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Prefer a direct conversation? Reach us instantly.</p>
+          <div class="contact-buttons">
+            <a class="cta" data-action="call">Call Us</a>
+            <a class="cta" data-action="whatsapp">Message on WhatsApp</a>
+            <a class="cta" data-action="email">Send an Email</a>
+          </div>
+        </aside>
+        <form id="quoteForm" class="card form" novalidate>
+          <h3>Request a Quote</h3>
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" autocomplete="name" />
+          </label>
+          <label>
+            <span>Phone <sup>*</sup></span>
+            <input type="tel" name="phone" required maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile" />
+            <small class="error" data-error="phone"></small>
+          </label>
+          <label>
+            <span>City <sup>*</sup></span>
+            <input type="text" name="city" required />
+            <small class="error" data-error="city"></small>
+          </label>
+          <label>
+            <span>Requirement</span>
+            <select name="requirement">
+              <option>Glass Hardware</option>
+              <option>Kitchen Systems</option>
+              <option>Wardrobe Fittings</option>
+              <option>Drawer Systems</option>
+              <option>General Inquiry</option>
+            </select>
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="4" placeholder="Share project requirements or timelines"></textarea>
+          </label>
+          <button type="submit" class="cta is-primary">Submit Request</button>
+          <p class="success" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="admin" class="page" aria-labelledby="admin-title">
+      <div class="admin-layout">
+        <aside class="admin-sidebar">
+          <div class="admin-profile">
+            <h2 id="admin-title">Admin Console</h2>
+            <p data-bind="admin.status">Please log in to manage the portal.</p>
+            <button id="logoutBtn" class="cta" hidden>Logout</button>
+          </div>
+          <nav class="secondary-nav" aria-label="Admin sections">
+            <button data-admin="dashboard" class="secondary-nav__link is-active" disabled>Dashboard</button>
+            <button data-admin="partners" class="secondary-nav__link" disabled>Partners</button>
+            <button data-admin="points" class="secondary-nav__link" disabled>Points</button>
+            <button data-admin="leaderboard-settings" class="secondary-nav__link" disabled>Leaderboard</button>
+            <button data-admin="catalogue-settings" class="secondary-nav__link" disabled>Catalogues</button>
+            <button data-admin="settings" class="secondary-nav__link" disabled>Settings</button>
+          </nav>
+        </aside>
+        <div class="admin-content">
+          <section class="admin-panel" data-panel="auth">
+            <form id="loginForm" class="card form" novalidate>
+              <h3>Administrator Login</h3>
+              <p>Secure access for Jirawala Axis staff.</p>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" required placeholder="admin@jirawalaaxis.com" />
+              </label>
+              <label>
+                <span>Password</span>
+                <input type="password" name="password" required placeholder="Enter admin password" />
+                <small class="error" data-error="login"></small>
+              </label>
+              <button type="submit" class="cta is-primary">Log In</button>
+              <p class="hint" data-bind="admin.lockout"></p>
+            </form>
+          </section>
+
+          <section class="admin-panel is-hidden" data-panel="dashboard">
+            <div class="grid stats">
+              <article class="card">
+                <h3>Active Partners</h3>
+                <p class="stat" data-bind="stats.activePartners">0</p>
+              </article>
+              <article class="card">
+                <h3>Points This Quarter</h3>
+                <p class="stat" data-bind="stats.quarterPoints">0</p>
+              </article>
+              <article class="card">
+                <h3>Pending Approvals</h3>
+                <p class="stat" data-bind="stats.pending">0</p>
+              </article>
+              <article class="card">
+                <h3>Top Performer</h3>
+                <p class="stat" data-bind="stats.topPerformer">—</p>
+              </article>
+            </div>
+            <section class="card activity">
+              <h3>Recent Activity</h3>
+              <ul id="activityLog" class="activity-log"></ul>
+            </section>
+          </section>
+
+          <section class="admin-panel is-hidden" data-panel="partners">
+            <header class="panel-header">
+              <h3>Manage Partners</h3>
+              <button class="cta is-primary" id="addPartnerBtn">Add Partner</button>
+            </header>
+            <table class="table" id="partnersTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>City</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="admin-panel is-hidden" data-panel="points">
+            <header class="panel-header">
+              <h3>Manage Points</h3>
+              <button class="cta is-primary" id="addPointsBtn">Add Manual Entry</button>
+              <label class="select">
+                <span>Status</span>
+                <select id="pointsFilter">
+                  <option value="ALL">All</option>
+                  <option value="PENDING">Pending</option>
+                  <option value="APPROVED">Approved</option>
+                  <option value="REJECTED">Rejected</option>
+                </select>
+              </label>
+            </header>
+            <table class="table" id="pointsTable">
+              <thead>
+                <tr>
+                  <th>Partner</th>
+                  <th>Invoice</th>
+                  <th>Amount (₹)</th>
+                  <th>Points</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="admin-panel is-hidden" data-panel="leaderboard-settings">
+            <header class="panel-header">
+              <h3>Leaderboard &amp; Scheme Controls</h3>
+            </header>
+            <form id="quarterForm" class="card form">
+              <label>
+                <span>Current Quarter Name</span>
+                <input type="text" name="quarter" required />
+              </label>
+              <p>Status: <span data-bind="leaderboard.lockStatus"></span></p>
+              <div class="actions">
+                <button type="button" class="cta" id="toggleLockBtn">Lock Quarter</button>
+                <button type="button" class="cta" id="snapshotBtn">Snapshot Winners</button>
+                <button type="button" class="cta is-danger" id="resetPointsBtn">Reset Points</button>
+              </div>
+            </form>
+            <form id="schemeForm" class="card form">
+              <h4>Scheme Banner</h4>
+              <label>
+                <span>Title</span>
+                <input type="text" name="title" maxlength="50" />
+              </label>
+              <label>
+                <span>Reward</span>
+                <textarea name="reward" rows="2"></textarea>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="active" /> Show banner on public page
+              </label>
+              <button type="submit" class="cta is-primary">Save Scheme</button>
+            </form>
+            <section class="card">
+              <h4>Quarter Snapshots</h4>
+              <ul id="snapshotList" class="snapshot-list"></ul>
+            </section>
+          </section>
+
+          <section class="admin-panel is-hidden" data-panel="catalogue-settings">
+            <header class="panel-header">
+              <h3>Manage Catalogues</h3>
+              <button class="cta is-primary" id="addCatalogueBtn">Upload New</button>
+            </header>
+            <table class="table" id="catalogueTable">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Tags</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="admin-panel is-hidden" data-panel="settings">
+            <form id="settingsForm" class="card form">
+              <h3>Company Settings</h3>
+              <label><span>Company Name</span><input name="company_name" required /></label>
+              <label><span>Tagline</span><input name="tagline" required /></label>
+              <label><span>Phone</span><input name="phone" required /></label>
+              <label><span>WhatsApp</span><input name="whatsapp" required /></label>
+              <label><span>Email</span><input name="email" required /></label>
+              <label><span>Address</span><textarea name="address" rows="2" required></textarea></label>
+              <label><span>Mission</span><textarea name="mission" rows="2" required></textarea></label>
+              <label><span>Points per ₹100</span><input name="conversion" type="number" min="1" /></label>
+              <button type="submit" class="cta is-primary">Save Settings</button>
+            </form>
+            <form id="passwordForm" class="card form">
+              <h3>Update Admin Password</h3>
+              <label><span>Current Password</span><input type="password" name="current" required /></label>
+              <label><span>New Password</span><input type="password" name="next" required minlength="6" /></label>
+              <button type="submit" class="cta">Change Password</button>
+              <p class="success" role="status"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="partnerDialog" class="modal">
+    <form id="partnerForm" method="dialog" class="card form">
+      <h3 data-bind="partnerForm.title">Add Partner</h3>
+      <label><span>Partner Name *</span><input name="name" required maxlength="100" /></label>
+      <label><span>Company/Firm</span><input name="firm" /></label>
+      <label><span>Type *</span>
+        <select name="type" required>
+          <option value="DESIGNER">Designer</option>
+          <option value="CARPENTER">Carpenter</option>
+          <option value="DEALER">Dealer</option>
+        </select>
+      </label>
+      <label><span>City *</span><input name="city" required /></label>
+      <label><span>State</span><input name="state" value="Maharashtra" /></label>
+      <label><span>Phone *</span><input name="phone" required pattern="[0-9]{10}" maxlength="10" /></label>
+      <label><span>Email *</span><input name="email" type="email" required /></label>
+      <label><span>Website</span><input name="website" placeholder="https://" /></label>
+      <label><span>Portfolio Links (comma separated)</span><textarea name="portfolio" rows="2"></textarea></label>
+      <label><span>Upload Logo</span><input name="logo" type="file" accept="image/*" /></label>
+      <label class="checkbox"><input type="checkbox" name="verified" /> Mark as Verified</label>
+      <label class="checkbox"><input type="checkbox" name="featured" /> Featured Partner</label>
+      <label class="checkbox"><input type="checkbox" name="active" checked /> Active</label>
+      <menu class="modal-actions">
+        <button value="cancel" class="cta">Cancel</button>
+        <button value="default" class="cta is-primary">Save</button>
+      </menu>
+      <input type="hidden" name="id" />
+    </form>
+  </dialog>
+
+  <dialog id="pointsDialog" class="modal">
+    <form id="pointsForm" method="dialog" class="card form">
+      <h3>Add Points Entry</h3>
+      <label><span>Partner *</span>
+        <select name="partner" required></select>
+      </label>
+      <label><span>Invoice Number *</span><input name="invoice" required /></label>
+      <label><span>Invoice Date *</span><input name="date" type="date" required /></label>
+      <label><span>Amount (₹) *</span><input name="amount" type="number" min="0" required /></label>
+      <label><span>Points to Award *</span><input name="points" type="number" min="0" required /></label>
+      <label><span>Internal Notes</span><textarea name="notes" rows="2"></textarea></label>
+      <menu class="modal-actions">
+        <button value="cancel" class="cta">Cancel</button>
+        <button value="default" class="cta is-primary">Save</button>
+      </menu>
+      <input type="hidden" name="id" />
+    </form>
+  </dialog>
+
+  <dialog id="catalogueDialog" class="modal">
+    <form id="catalogueForm" method="dialog" class="card form" enctype="multipart/form-data">
+      <h3 data-bind="catalogueForm.title">Upload Catalogue</h3>
+      <label><span>Title *</span><input name="title" required /></label>
+      <label><span>Version</span><input name="version" /></label>
+      <label><span>Tags (comma separated)</span><input name="tags" placeholder="Glass Hardware, Kitchens" /></label>
+      <label><span>Replace File</span><input type="file" name="file" accept="application/pdf,application/zip,.zip,.pdf" /></label>
+      <label class="checkbox"><input type="checkbox" name="active" checked /> Active</label>
+      <menu class="modal-actions">
+        <button value="cancel" class="cta">Cancel</button>
+        <button value="default" class="cta is-primary">Save</button>
+      </menu>
+      <input type="hidden" name="id" />
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="modal">
+    <form method="dialog" class="card form">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmMessage"></p>
+      <label id="confirmReasonLabel" hidden>
+        <span>Reason</span>
+        <textarea id="confirmReason" rows="2"></textarea>
+      </label>
+      <menu class="modal-actions">
+        <button value="cancel" class="cta">Cancel</button>
+        <button value="confirm" class="cta is-danger">Confirm</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <template id="partnerCardTemplate">
+    <article class="partner-card">
+      <header>
+        <div class="avatar" data-avatar></div>
+        <div>
+          <h3 data-name></h3>
+          <p data-firm></p>
+        </div>
+      </header>
+      <p class="city" data-city></p>
+      <div class="badges" data-badges></div>
+      <p class="points"><span data-points></span> pts this quarter</p>
+      <footer class="actions">
+        <a data-website target="_blank" rel="noopener" title="Visit website">🌐</a>
+        <a data-call title="Call partner">📞</a>
+        <a data-email title="Email partner">✉️</a>
+      </footer>
+    </article>
+  </template>
+
+  <template id="catalogueCardTemplate">
+    <article class="catalogue-card">
+      <header>
+        <span class="badge" data-type></span>
+        <span class="badge is-new" data-new hidden>New</span>
+      </header>
+      <h3 data-title></h3>
+      <p class="meta" data-version></p>
+      <div class="tag-list" data-tags></div>
+      <button class="cta" data-download>Download</button>
+    </article>
+  </template>
+
+  <template id="activityItemTemplate">
+    <li>
+      <p data-message></p>
+      <time data-time></time>
+    </li>
+  </template>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
